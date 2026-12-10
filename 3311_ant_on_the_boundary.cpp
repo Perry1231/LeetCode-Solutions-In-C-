@@ -6,7 +6,7 @@ public:
         for(int i=0; i<nums.size();i++)
         {
             temp += nums[i];
-            if(temp == 0) res++;
+            if(temp == 0) {temp = 0; res++;}
         }
 
         return res;
