@@ -1,21 +1,22 @@
 class Solution {
 public:
     vector<int> arrayChange(vector<int>& nums, vector<vector<int>>& operations) {
-        vector<int> res = nums;
-        
-
-        for (int i = 0; i < operations.size(); i++) {
-            int oldVal = operations[i][0]; 
-            int newVal = operations[i][1]; 
-
-            for (int j = 0; j < res.size(); j++) {
-                if (res[j] == oldVal) {
-                    res[j] = newVal;
-                    break; 
-                }
-            }
+        unordered_map<int, int> valToIndex;
+        for (int i = 0; i < nums.size(); i++) {
+            valToIndex[nums[i]] = i;
         }
-
-        return res;
+        
+        for (const auto& op : operations) {
+            int oldVal = op[0];
+            int newVal = op[1];
+            
+            int idx = valToIndex[oldVal];
+            nums[idx] = newVal;          
+            
+            valToIndex.erase(oldVal);     
+            valToIndex[newVal] = idx;     
+        }
+        
+        return nums;
     }
 };
