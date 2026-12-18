@@ -18,19 +18,7 @@ void preorder(TreeNode* node, vector<int>& res) {
     preorder(node->right, res);
 }
 
-void inorder(TreeNode* node, vector<int>& res) {
-    if (!node) return;
-    inorder(node->left, res);
-    res.push_back(node->val);
-    inorder(node->right, res);
-}
 
-void postorder(TreeNode* node, vector<int>& res) {
-    if (!node) return;
-    postorder(node->left, res);
-    postorder(node->right, res);
-    res.push_back(node->val);
-}
     vector<int> preorderTraversal(TreeNode* root) {
 
 vector <int> res;  
