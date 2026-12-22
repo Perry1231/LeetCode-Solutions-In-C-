@@ -1,31 +1,18 @@
 class Solution {
 public:
-    int minDeletion(string s, int k) {
-        vector<int> count(26, 0);
-            for (char c : s) {
-            count[c - 'a']++;
-        } 
-
-        vector<int> frequencies;
-        for (int c : count) {
-            if (c > 0) {
-                frequencies.push_back(c);
-            }
+    int minDeletion(std::string s, int k) {
+        std::vector<int> freq(26, 0);
+        for (char c : s) {
+            freq[c - 'a']++;
         }
 
-        if (frequencies.size() <= k) {
-            return 0;
-        }
-
-        std::sort(frequencies.begin(), frequencies.end());
+        std::sort(freq.begin(), freq.end());
 
         int deletions = 0;
-        int excess = frequencies.size() - k;
-        
-        for (int i = 0; i < excess; i++) {
-            deletions += frequencies[i];
+        for (int i = 0; i < 26 - k; i++) {
+            deletions += freq[i];
         }
 
-        return deletions;       
+        return deletions;
     }
 };
