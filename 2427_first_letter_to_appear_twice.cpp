@@ -3,7 +3,7 @@ public:
     char repeatedCharacter(string s) {
       std::map<char, int> goal;
 
-         for(const auto& [cel, times] : s)
+         for(char cel : s)
          {
             goal[cel]++;
             if (goal[cel] == 2) {
@@ -13,6 +13,6 @@ public:
 
     
 
-    return -1;
+    return '0';
     }
 };
